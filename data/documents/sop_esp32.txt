@@ -1,0 +1,20 @@
+SOP PENGGUNAAN ESP32
+Kode Dokumen: LAB-004
+Versi: 1.0
+Status: Dokumen simulasi
+
+ESP32 merupakan mikrokontroler yang mendukung konektivitas Wi-Fi dan Bluetooth untuk pengembangan Internet of Things.
+
+Prosedur penggunaan:
+1. Hubungkan ESP32 ke komputer menggunakan kabel USB yang mendukung transfer data.
+2. Buka Arduino IDE.
+3. Pastikan paket board ESP32 sudah terpasang.
+4. Pilih jenis board ESP32 yang sesuai.
+5. Pilih port komunikasi.
+6. Tulis dan verifikasi program.
+7. Upload program ke ESP32.
+8. Periksa hasil melalui Serial Monitor.
+
+Jika upload gagal, periksa konfigurasi board, kabel USB, driver, dan port komunikasi.
+
+Pin GPIO ESP32 umumnya menggunakan logika 3,3 volt. Ikuti spesifikasi board sebelum menghubungkan komponen eksternal.

@@ -1,0 +1,17 @@
+SOP PENGGUNAAN ARDUINO UNO
+Kode Dokumen: LAB-003
+Versi: 1.0
+Status: Dokumen simulasi
+
+Arduino Uno merupakan papan mikrokontroler berbasis ATmega328P yang digunakan untuk praktikum sistem tertanam dan elektronika.
+
+Prosedur penggunaan:
+1. Hubungkan Arduino Uno ke komputer menggunakan kabel USB.
+2. Buka aplikasi Arduino IDE.
+3. Pilih board Arduino Uno.
+4. Pilih port komunikasi yang sesuai.
+5. Buka atau tulis program praktikum.
+6. Lakukan verifikasi dan upload program.
+7. Periksa hasil program melalui perangkat atau Serial Monitor.
+
+Jika proses upload gagal, periksa kabel USB, pemilihan board, dan port komunikasi.

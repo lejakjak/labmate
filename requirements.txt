@@ -1,0 +1,7 @@
+streamlit
+google-genai
+python-dotenv
+pypdf
+sentence-transformers
+chromadb
+mcp[cli]>=1.28,<2

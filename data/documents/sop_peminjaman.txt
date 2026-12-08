@@ -1,0 +1,15 @@
+SOP PEMINJAMAN PERALATAN LABORATORIUM
+Kode Dokumen: LAB-005
+Versi: 1.0
+Status: Dokumen simulasi
+
+Ketentuan peminjaman:
+1. Peminjam merupakan mahasiswa aktif.
+2. Peminjam wajib menunjukkan kartu tanda mahasiswa.
+3. Peminjam mengajukan permintaan kepada laboran.
+4. Laboran memeriksa ketersediaan dan kondisi alat.
+5. Durasi maksimal peminjaman adalah tiga hari.
+6. Perpanjangan peminjaman harus mendapatkan persetujuan laboran.
+7. Alat harus dikembalikan dalam kondisi yang sesuai dengan kondisi awal peminjaman.
+
+Kerusakan atau kehilangan alat harus segera dilaporkan kepada laboran.

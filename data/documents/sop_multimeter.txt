@@ -1,0 +1,17 @@
+SOP PENGGUNAAN MULTIMETER DIGITAL
+Kode Dokumen: LAB-002
+Versi: 1.0
+Status: Dokumen simulasi
+
+Multimeter digital digunakan untuk mengukur tegangan, arus, dan hambatan listrik.
+
+Prosedur praktikum:
+1. Periksa kondisi fisik multimeter dan kabel probe.
+2. Hubungkan probe hitam ke port COM.
+3. Pilih port probe merah dan mode pengukuran sesuai manual alat.
+4. Lakukan pengukuran pada rangkaian praktikum tegangan rendah di bawah pengawasan laboran.
+5. Catat hasil pengukuran.
+6. Matikan multimeter setelah digunakan.
+
+Ketentuan keselamatan:
+Pengukuran hambatan dilakukan ketika rangkaian tidak terhubung dengan sumber listrik. Jangan melebihi batas pengukuran alat. Jangan melakukan pengukuran pada instalasi listrik bertegangan tinggi.

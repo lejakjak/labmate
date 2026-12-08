@@ -1,0 +1,12 @@
+TATA TERTIB LABORATORIUM
+Kode Dokumen: LAB-001
+Versi: 1.0
+Status: Dokumen simulasi
+
+1. Laboratorium beroperasi pada hari Senin sampai Jumat, pukul 08.00–16.00 WIB.
+2. Mahasiswa wajib mengisi daftar hadir sebelum menggunakan fasilitas laboratorium.
+3. Mahasiswa dilarang membawa makanan dan minuman ke area praktikum.
+4. Penggunaan peralatan harus mengikuti petunjuk laboran.
+5. Kerusakan alat wajib dilaporkan kepada laboran.
+6. Mahasiswa wajib merapikan meja praktikum sebelum meninggalkan laboratorium.
+7. Peralatan yang terhubung dengan sumber listrik harus dimatikan setelah digunakan.
