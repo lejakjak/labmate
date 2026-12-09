@@ -99,30 +99,43 @@ with st.sidebar:
     st.caption("Laboratory AI assistant")
 
     if st.button(
-        "＋ New chat",
+        "New chat",
+        icon=":material/add:",
         use_container_width=True
     ):
         st.session_state.messages = []
         st.rerun()
 
+    st.markdown(
+        '<div class="section-label">WORKSPACE</div>',
+        unsafe_allow_html=True
+    )
+
+    st.write(
+        ":material/chat_bubble_outline: "
+        "Laboratory assistant"
+    )
+
+    st.markdown(
+        '<div class="section-label">'
+        'KNOWLEDGE SOURCES'
+        '</div>',
+        unsafe_allow_html=True
+    )
+
+    st.write(":material/description: Knowledge base")
+    st.write(":material/database: Inventory database")
+
     st.divider()
 
-    st.caption("WORKSPACE")
-    st.write("Laboratory assistant")
+    st.caption("MODEL")
+    st.write(MODEL)
 
     st.divider()
 
-    st.caption("SYSTEM")
-
-    st.text("RAG · ChromaDB")
-    st.text("MCP · SQLite")
-
-    st.caption(f"Model: {MODEL}")
-
-    st.divider()
-
-    st.caption("lejakjak")
+    st.write("lejakjak")
     st.caption("Capstone Project 2026")
+
 
 
 # Welcome state
@@ -131,16 +144,25 @@ suggested_question = None
 if not st.session_state.messages:
 
     st.markdown(
+        '<div class="welcome-space"></div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
+        '<div class="welcome-logo">⚛</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown(
         '<div class="welcome-heading">'
-        'How can I help you?'
+        'What are we exploring today?'
         '</div>',
         unsafe_allow_html=True
     )
 
     st.markdown(
         '<div class="welcome-description">'
-        'Your laboratory knowledge, '
-        'in one conversation.'
+        'Your laboratory, one question away.'
         '</div>',
         unsafe_allow_html=True
     )
@@ -150,7 +172,8 @@ if not st.session_state.messages:
     with col1:
 
         if st.button(
-            "Laboratory procedures",
+            "Explore procedures",
+            icon=":material/menu_book:",
             use_container_width=True
         ):
             suggested_question = (
@@ -158,7 +181,8 @@ if not st.session_state.messages:
             )
 
         if st.button(
-            "Operating hours",
+            "Laboratory hours",
+            icon=":material/schedule:",
             use_container_width=True
         ):
             suggested_question = (
@@ -168,7 +192,8 @@ if not st.session_state.messages:
     with col2:
 
         if st.button(
-            "Check inventory",
+            "Check equipment",
+            icon=":material/inventory_2:",
             use_container_width=True
         ):
             suggested_question = (
@@ -177,13 +202,21 @@ if not st.session_state.messages:
             )
 
         if st.button(
-            "Troubleshooting",
+            "Troubleshoot",
+            icon=":material/build:",
             use_container_width=True
         ):
             suggested_question = (
                 "Apa yang harus dilakukan "
                 "jika upload ESP32 gagal?"
             )
+
+    st.markdown(
+        '<div class="simulation-note">'
+        'Research prototype · Simulated laboratory data'
+        '</div>',
+        unsafe_allow_html=True
+    )
 
 
 # Display conversation
@@ -202,7 +235,7 @@ for message in st.session_state.messages:
 
 # Chat input
 typed_question = st.chat_input(
-    "Ask anything about the laboratory..."
+    "Ask LabMate anything..."
 )
 
 question = typed_question or suggested_question
@@ -255,7 +288,4 @@ if question:
     st.rerun()
 
 
-st.caption(
-    "LabMate AI uses simulated laboratory "
-    "documents and inventory data."
-)
+st.caption("Simulated laboratory data")
