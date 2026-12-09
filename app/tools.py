@@ -1,9 +1,9 @@
-
 import asyncio
 import json
 
 from mcp_server.client import call_mcp_tool
 from app.logger import logger
+from app.activity import record_tool
 
 
 def execute_tool(tool_name, arguments=None):
@@ -23,6 +23,13 @@ def execute_tool(tool_name, arguments=None):
 
         parsed_result = json.loads(result)
 
+        record_tool(
+            name=tool_name,
+            arguments=arguments,
+            result=parsed_result,
+            success=True
+        )
+
         logger.info(
             "[MCP] Tool result: %s",
             parsed_result
@@ -30,12 +37,23 @@ def execute_tool(tool_name, arguments=None):
 
         return parsed_result
 
-    except Exception:
+    except Exception as error:
+
         logger.exception(
             "[MCP] Tool execution failed: %s",
             tool_name
         )
-        raise
+
+        record_tool(
+            name=tool_name,
+            arguments=arguments,
+            result=None,
+            success=False
+        )
+
+        return {
+            "error": "Data inventaris gagal diperiksa."
+        }
 
 
 def check_equipment(name: str) -> dict:

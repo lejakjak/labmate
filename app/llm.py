@@ -8,6 +8,13 @@ from google.genai import types
 
 from rag.retriever import retrieve_documents
 
+from app.activity import (
+    start_activity,
+    record_documents,
+    finish_activity,
+    clear_activity
+)
+
 from app.tools import (
     check_equipment,
     show_all_equipment,
@@ -74,53 +81,57 @@ Jika tool gagal, sampaikan bahwa data tidak dapat diperiksa.
 
 
 
-def generate_response(question: str) -> str:
+
+def generate_response(question: str) -> dict:
 
     start_time = time.perf_counter()
 
-    logger.info("[USER] Question: %s", question)
-
-    # Retrieve document context
-    documents = retrieve_documents(
-        question,
-        top_k=3
-    )
-
-    logger.info(
-        "[RAG] Retrieved chunks: %s",
-        len(documents)
-    )
-
-    for index, doc in enumerate(documents, start=1):
-
-        logger.info(
-            "[RAG] Rank: %s | Source: %s | Distance: %.4f",
-            index,
-            doc["source"],
-            doc["distance"]
-        )
-
-    context = "\n\n".join(
-        f"[Sumber: {doc['source']} | "
-        f"Halaman: {doc['page'] or 'N/A'}]\n"
-        f"{doc['content']}"
-        for doc in documents
-    )
-
-    prompt = f"""
-    KONTEKS DOKUMEN:
-    {context or 'Tidak ada konteks dokumen.'}
-
-    PERTANYAAN PENGGUNA:
-    {question}
-
-    Jawab berdasarkan dokumen atau hasil MCP tool
-    sesuai kebutuhan pertanyaan.
-    """
-
-    logger.info("[LLM] Model: %s", MODEL)
+    start_activity()
 
     try:
+        logger.info("[USER] Question: %s", question)
+
+        documents = retrieve_documents(
+            question,
+            top_k=3
+        )
+
+        record_documents(documents)
+
+        logger.info(
+            "[RAG] Retrieved chunks: %s",
+            len(documents)
+        )
+
+        for index, doc in enumerate(documents, start=1):
+
+            logger.info(
+                "[RAG] Rank: %s | Source: %s | Distance: %.4f",
+                index,
+                doc["source"],
+                doc["distance"]
+            )
+
+        context = "\n\n".join(
+            f"[Sumber: {doc['source']} | "
+            f"Halaman: {doc['page'] or 'N/A'}]\n"
+            f"{doc['content']}"
+            for doc in documents
+        )
+
+        prompt = f"""
+        KONTEKS DOKUMEN:
+        {context or 'Tidak ada konteks dokumen.'}
+
+        PERTANYAAN PENGGUNA:
+        {question}
+
+        Jawab berdasarkan dokumen atau hasil MCP tool
+        sesuai kebutuhan pertanyaan.
+        """
+
+        logger.info("[LLM] Model: %s", MODEL)
+
         response = client.models.generate_content(
             model=MODEL,
             contents=prompt,
@@ -141,21 +152,30 @@ def generate_response(question: str) -> str:
             )
         )
 
+        elapsed_time = time.perf_counter() - start_time
+
+        activity = finish_activity(elapsed_time)
+
+        logger.info(
+            "[SYSTEM] Response generated in %.2f seconds",
+            elapsed_time
+        )
+
+        return {
+            "answer": (
+                response.text
+                or "Tidak ada jawaban yang dihasilkan."
+            ),
+            "activity": activity
+        }
+
     except Exception:
-        logger.exception("[LLM] Generation failed")
+        logger.exception("[SYSTEM] Generation failed")
         raise
 
-    elapsed_time = time.perf_counter() - start_time
+    finally:
+        clear_activity()
 
-    logger.info(
-        "[SYSTEM] Response generated in %.2f seconds",
-        elapsed_time
-    )
-
-    return (
-        response.text
-        or "Tidak ada jawaban yang dihasilkan."
-    )
 
 
     # 2. Augment user question
