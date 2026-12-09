@@ -141,7 +141,10 @@ if question:
 
             try:
 
-                result = generate_response(question)
+                result = generate_response(
+                question,
+                st.session_state.messages[:-1]
+            )
 
                 answer = result["answer"]
 
