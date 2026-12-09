@@ -1,4 +1,6 @@
 import os
+import time
+from app.logger import logger
 
 from dotenv import load_dotenv
 from google import genai
@@ -71,13 +73,32 @@ Jika tool gagal, sampaikan bahwa data tidak dapat diperiksa.
 """
 
 
+
 def generate_response(question: str) -> str:
 
-    # 1. Retrieve document context
+    start_time = time.perf_counter()
+
+    logger.info("[USER] Question: %s", question)
+
+    # Retrieve document context
     documents = retrieve_documents(
         question,
         top_k=3
     )
+
+    logger.info(
+        "[RAG] Retrieved chunks: %s",
+        len(documents)
+    )
+
+    for index, doc in enumerate(documents, start=1):
+
+        logger.info(
+            "[RAG] Rank: %s | Source: %s | Distance: %.4f",
+            index,
+            doc["source"],
+            doc["distance"]
+        )
 
     context = "\n\n".join(
         f"[Sumber: {doc['source']} | "
@@ -85,6 +106,57 @@ def generate_response(question: str) -> str:
         f"{doc['content']}"
         for doc in documents
     )
+
+    prompt = f"""
+    KONTEKS DOKUMEN:
+    {context or 'Tidak ada konteks dokumen.'}
+
+    PERTANYAAN PENGGUNA:
+    {question}
+
+    Jawab berdasarkan dokumen atau hasil MCP tool
+    sesuai kebutuhan pertanyaan.
+    """
+
+    logger.info("[LLM] Model: %s", MODEL)
+
+    try:
+        response = client.models.generate_content(
+            model=MODEL,
+            contents=prompt,
+            config=types.GenerateContentConfig(
+                system_instruction=SYSTEM_PROMPT,
+                temperature=0.2,
+                tools=[
+                    check_equipment,
+                    show_all_equipment,
+                    inventory_summary
+                ],
+                automatic_function_calling=(
+                    types.AutomaticFunctionCallingConfig(
+                        disable=False,
+                        maximum_remote_calls=5
+                    )
+                )
+            )
+        )
+
+    except Exception:
+        logger.exception("[LLM] Generation failed")
+        raise
+
+    elapsed_time = time.perf_counter() - start_time
+
+    logger.info(
+        "[SYSTEM] Response generated in %.2f seconds",
+        elapsed_time
+    )
+
+    return (
+        response.text
+        or "Tidak ada jawaban yang dihasilkan."
+    )
+
 
     # 2. Augment user question
     prompt = f"""
