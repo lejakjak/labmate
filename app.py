@@ -1,13 +1,35 @@
 import streamlit as st
+from pathlib import Path
 
 from app.llm import generate_response, MODEL
-
 
 st.set_page_config(
     page_title="LabMate AI",
     page_icon="🔬",
-    layout="centered"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
+
+BASE_DIR = Path(__file__).resolve().parent
+
+
+def load_css():
+    css_path = BASE_DIR / "assets" / "style.css"
+
+    if css_path.exists():
+        css = css_path.read_text(encoding="utf-8")
+
+        st.markdown(
+            f"<style>{css}</style>",
+            unsafe_allow_html=True
+        )
+
+
+load_css()
+
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
 
 
 def render_activity(activity):
@@ -15,40 +37,39 @@ def render_activity(activity):
     if not activity:
         return
 
-    with st.expander("AI Activity"):
+    documents = activity.get("documents", [])
+    tools = activity.get("tools", [])
 
-        documents = activity.get("documents", [])
-        tools = activity.get("tools", [])
+    with st.expander("AI activity"):
 
-        st.caption("Retrieved Documents")
+        st.caption("Retrieved documents")
 
         if documents:
-
             for document in documents:
-                st.write(
-                    f"📄 {document['source']}"
-                )
+                st.text(document["source"])
 
                 st.caption(
-                    f"Cosine distance: "
+                    f"Distance: "
                     f"{document['distance']:.4f}"
                 )
-
         else:
-            st.caption("Tidak ada dokumen ditemukan.")
+            st.caption("No documents retrieved.")
 
         st.divider()
 
-        st.caption("MCP Tool Execution")
+        st.caption("MCP tool execution")
 
         if tools:
-
             for tool in tools:
 
-                status = "✓" if tool["success"] else "✗"
+                status = (
+                    "Success"
+                    if tool["success"]
+                    else "Failed"
+                )
 
-                st.write(
-                    f"{status} {tool['name']}"
+                st.text(
+                    f"{tool['name']} — {status}"
                 )
 
                 st.json(tool["arguments"])
@@ -57,56 +78,115 @@ def render_activity(activity):
                     st.json(tool["result"])
 
         else:
-            st.caption("Tidak ada MCP tool yang dipanggil.")
+            st.caption("No MCP tools called.")
 
         st.divider()
 
         st.caption(
             f"Processing time: "
-            f"{activity.get('processing_time', 0)} detik"
+            f"{activity.get('processing_time', 0)}s"
         )
 
 
-st.title("LabMate AI")
-st.caption("AI-powered Laboratory Information Assistant")
-
-
-if "messages" not in st.session_state:
-    st.session_state.messages = []
-
-
+# Sidebar
 with st.sidebar:
 
-    st.header("LabMate AI")
+    st.markdown(
+        '<div class="brand">labmate.</div>',
+        unsafe_allow_html=True
+    )
+
+    st.caption("Laboratory AI assistant")
+
+    if st.button(
+        "＋ New chat",
+        use_container_width=True
+    ):
+        st.session_state.messages = []
+        st.rerun()
+
+    st.divider()
+
+    st.caption("WORKSPACE")
+    st.write("Laboratory assistant")
+
+    st.divider()
+
+    st.caption("SYSTEM")
+
+    st.text("RAG · ChromaDB")
+    st.text("MCP · SQLite")
 
     st.caption(f"Model: {MODEL}")
 
     st.divider()
 
-    st.write("Retrieval-Augmented Generation")
-    st.write("Model Context Protocol")
-
-    if st.button("New Chat", use_container_width=True):
-
-        st.session_state.messages = []
-
-        st.rerun()
+    st.caption("lejakjak")
+    st.caption("Capstone Project 2026")
 
 
-st.caption(
-    "Aplikasi demonstrasi menggunakan "
-    "dokumen dan inventaris simulasi."
-)
-
+# Welcome state
+suggested_question = None
 
 if not st.session_state.messages:
 
-    st.write(
-        "Selamat datang! Silakan tanyakan "
-        "informasi seputar laboratorium."
+    st.markdown(
+        '<div class="welcome-heading">'
+        'How can I help you?'
+        '</div>',
+        unsafe_allow_html=True
     )
 
+    st.markdown(
+        '<div class="welcome-description">'
+        'Your laboratory knowledge, '
+        'in one conversation.'
+        '</div>',
+        unsafe_allow_html=True
+    )
 
+    col1, col2 = st.columns(2)
+
+    with col1:
+
+        if st.button(
+            "Laboratory procedures",
+            use_container_width=True
+        ):
+            suggested_question = (
+                "Bagaimana prosedur penggunaan ESP32?"
+            )
+
+        if st.button(
+            "Operating hours",
+            use_container_width=True
+        ):
+            suggested_question = (
+                "Kapan laboratorium beroperasi?"
+            )
+
+    with col2:
+
+        if st.button(
+            "Check inventory",
+            use_container_width=True
+        ):
+            suggested_question = (
+                "Apa saja alat yang tersedia "
+                "di laboratorium?"
+            )
+
+        if st.button(
+            "Troubleshooting",
+            use_container_width=True
+        ):
+            suggested_question = (
+                "Apa yang harus dilakukan "
+                "jika upload ESP32 gagal?"
+            )
+
+
+# Display conversation
 for message in st.session_state.messages:
 
     with st.chat_message(message["role"]):
@@ -120,11 +200,15 @@ for message in st.session_state.messages:
             )
 
 
-question = st.chat_input(
-    "Tanyakan sesuatu tentang laboratorium..."
+# Chat input
+typed_question = st.chat_input(
+    "Ask anything about the laboratory..."
 )
 
+question = typed_question or suggested_question
 
+
+# Generate response
 if question:
 
     st.session_state.messages.append({
@@ -137,17 +221,16 @@ if question:
 
     with st.chat_message("assistant"):
 
-        with st.spinner("LabMate sedang berpikir..."):
+        with st.spinner("LabMate is working..."):
 
             try:
 
                 result = generate_response(
-                question,
-                st.session_state.messages[:-1]
-            )
+                    question,
+                    st.session_state.messages[:-1]
+                )
 
                 answer = result["answer"]
-
                 activity = result["activity"]
 
             except Exception:
@@ -168,3 +251,11 @@ if question:
         "content": answer,
         "activity": activity
     })
+
+    st.rerun()
+
+
+st.caption(
+    "LabMate AI uses simulated laboratory "
+    "documents and inventory data."
+)
