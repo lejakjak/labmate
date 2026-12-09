@@ -176,3 +176,35 @@
     background: #444444;
     border-radius: 8px;
 }
+
+
+/* Sidebar positioning fix */
+
+[data-testid="stSidebarHeader"] {
+    padding: 0 !important;
+    min-height: 0 !important;
+    height: 15px !important;
+}
+
+[data-testid="stSidebarContent"] {
+    padding-top: 0 !important;
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+[data-testid="stSidebar"] .block-container {
+    padding-top: 0 !important;
+}
+
+[data-testid="stSidebar"] .brand {
+    margin-top: 0 !important;
+}
+
+[data-testid="stSidebarCollapseButton"] {
+    position: relative !important;
+    top: 18px !important;
+    right: 4px !important;
+}

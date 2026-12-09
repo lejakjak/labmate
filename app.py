@@ -5,7 +5,7 @@ from app.llm import generate_response, MODEL
 
 st.set_page_config(
     page_title="LabMate AI",
-    page_icon="🔬",
+    page_icon=":material/science:",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -135,7 +135,7 @@ with st.sidebar:
 
     st.write("lejakjak")
     st.caption("Capstone Project 2026")
-
+    st.caption("Simulated laboratory data")
 
 
 # Welcome state
@@ -286,6 +286,3 @@ if question:
     })
 
     st.rerun()
-
-
-st.caption("Simulated laboratory data")
