@@ -233,3 +233,17 @@ GitHub: [lejakjak](https://github.com/lejakjak)
 ## Tentang Proyek
 
 Proyek ini dikembangkan untuk memenuhi Capstone Project KSM AIoT UPN Veteran Jakarta 2026 dengan jalur gabungan Retrieval-Augmented Generation (RAG) dan Model Context Protocol (MCP).
+
+## Hasil Pengujian
+
+### 1. Pertanyaan Normal (RAG + MCP)
+
+![Pengujian RAG dan MCP](assets/screenshots/normal.png)
+
+### 2. Informasi Tidak Tersedia
+
+![Pengujian informasi tidak tersedia](assets/screenshots/missing-information.png)
+
+### 3. Pertanyaan di Luar Cakupan
+
+![Pengujian out-of-scope](assets/screenshots/out-of-scope.png)
